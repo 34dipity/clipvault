@@ -74,16 +74,20 @@ crossgen (ReadyToRun) and bundles the .NET/Windows App SDK runtime, which vary b
 ### Version 0.1.0
 
 The attestations of version 0.1.0 carry the former login of the GitHub account and the ID of this repository.
-Download them from this repository, and verify the file with the recorded name:
+Download them from this repository, and verify `<file>` with the recorded name:
 
 ```bash
-gh attestation download ClipVault-0.1.0-win-x64.zip --repo 34dipity/clipvault
-gh attestation verify ClipVault-0.1.0-win-x64.zip --bundle <bundle>.jsonl --repo P4suta/clipvault --format json \
+gh attestation download <file> --repo 34dipity/clipvault
+gh attestation verify <file> --bundle <bundle>.jsonl --repo P4suta/clipvault --format json \
   --jq '.[].verificationResult.signature.certificate.sourceRepositoryIdentifier'
 ```
 
+`<file>` is one of the two archives, `ClipVault.exe`, or `app/ClipVault.App.exe`.
 The first command prints the name of the bundle.
-Accept the file only when each printed line is `1273122871`.
+The second command takes the attestation from the bundle and compares `--repo` only with the recorded name.
+Accept `<file>` only when each printed line is `1273122871`.
+
+For the SBOM, use `app/ClipVault.App.exe`, and add `--predicate-type https://cyclonedx.org/bom` to the second command.
 
 ## 3. Inspect / verify the SBOM
 
