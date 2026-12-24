@@ -29,8 +29,6 @@
 # if the bundle is not validly signed — so a misconfigured signer can't silently ship a nominally-signed
 # release that isn't. A publish=false smoke test always ends UNSIGNED-or-signed after `sign` with no
 # Release/attestations (safe under immutable releases).
-#
-# Verify a download with `gh attestation verify <zip> --repo P4suta/clipvault`. Setup: docs/SIGNING.md.
 name: release
 
 on:
@@ -254,7 +252,7 @@ jobs:
           out="artifacts/publish/win-x64"
           bundle="artifacts/bundle/ClipVault"
           mkdir -p "$bundle/app"
-          cp -r "$out/." "$bundle/app/"
+          cp -R "$out/." "$bundle/app/"
           cp artifacts/launcher/ClipVault.exe "$bundle/ClipVault.exe"
           cp artifacts/launcher/README.txt "$bundle/README.txt"
 
@@ -386,7 +384,7 @@ jobs:
       # present runs the publish gate's identical check here.
       - name: Verify signatures
         if: env.HAVE_SIGNING == 'true'
-        uses: P4suta/clipvault/.github/actions/verify-signatures@b0c8bbb0a5ec6e218c77da145a60f29067cd3420
+        uses: 34dipity/clipvault/.github/actions/verify-signatures@b0c8bbb0a5ec6e218c77da145a60f29067cd3420
         with:
           bundle-dir: artifacts/bundle/ClipVault
           signer-subject-contains: ${{ env.SIGNER_SUBJECT_CONTAINS }}
@@ -447,7 +445,7 @@ jobs:
       # composite verify the sign job runs.
       - name: Require the bundle to be signed before publishing
         if: env.HAVE_SIGNING == 'true'
-        uses: P4suta/clipvault/.github/actions/verify-signatures@b0c8bbb0a5ec6e218c77da145a60f29067cd3420
+        uses: 34dipity/clipvault/.github/actions/verify-signatures@b0c8bbb0a5ec6e218c77da145a60f29067cd3420
         with:
           bundle-dir: artifacts/bundle/ClipVault
           signer-subject-contains: "CN=Yasunobu Sakashita"

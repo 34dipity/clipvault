@@ -93,9 +93,6 @@ jobs:
       - name: Dependency vulnerability audit
         run: mise exec -- just audit
 
-  # The one status check branch protection requires,
-  # named the same in every P4suta repository.
-  # It passes only when the Windows check succeeds.
   required:
     name: required
     if: always()
