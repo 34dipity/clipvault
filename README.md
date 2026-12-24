@@ -5,7 +5,7 @@ Encrypted clipboard history for Windows.
 ## Installation
 
 ```sh
-git clone https://github.com/P4suta/clipvault.git
+git clone https://github.com/34dipity/clipvault.git
 cd clipvault
 mise trust
 mise install

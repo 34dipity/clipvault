@@ -96,8 +96,10 @@ Use the [verification guide](VERIFICATION.md) to check checksums, provenance, an
 The provenance command takes the downloaded archive path.
 
 ```sh
-gh attestation verify ClipVault-<version>-win-x64.zip --repo P4suta/clipvault --signer-workflow P4suta/clipvault/.github/workflows/release.yml
+gh attestation verify ClipVault-<version>-win-x64.zip --repo 34dipity/clipvault --signer-workflow 34dipity/clipvault/.github/workflows/release.yml
 ```
+
+Version 0.1.0 carries the former account name, so write `P4suta/clipvault` for that version.
 
 ## Security and contributions
 
