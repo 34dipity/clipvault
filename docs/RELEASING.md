@@ -101,7 +101,7 @@ The build stamps `X.Y.Z-nightly.<date>` and uploads a **14-day GitHub Actions ar
 Download the preview:
 
 ```bash
-gh run download --repo P4suta/clipvault -n clipvault-nightly
+gh run download --repo 34dipity/clipvault -n clipvault-nightly
 ```
 
 Nightlies are unsigned (SmartScreen will warn), carry no stability guarantee, and isolate their own data
@@ -116,7 +116,7 @@ The `release-codeql` artifact contains the analysis results.
 Set `verify_only=true` and `publish=false` to run source verification without distribution building, signing, or publication:
 
 ```bash
-gh workflow run release.yml --repo P4suta/clipvault \
+gh workflow run release.yml --repo 34dipity/clipvault \
   -f tag_name=main -f verify_only=true -f publish=false
 ```
 

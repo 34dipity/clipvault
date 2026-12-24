@@ -38,23 +38,25 @@ Provenance is bound to the distributed `.zip`, the root launcher `ClipVault.exe`
 `app/ClipVault.App.exe` body inside it. Verify the artifact you actually downloaded:
 
 ```bash
-gh attestation verify ClipVault-<version>-win-x64.zip --repo P4suta/clipvault
+gh attestation verify ClipVault-<version>-win-x64.zip --repo 34dipity/clipvault
 ```
 
 For a stricter check, pin the exact workflow identity that is allowed to produce releases:
 
 ```bash
 gh attestation verify ClipVault-<version>-win-x64.zip \
-  --repo P4suta/clipvault \
-  --signer-workflow P4suta/clipvault/.github/workflows/release.yml
+  --repo 34dipity/clipvault \
+  --signer-workflow 34dipity/clipvault/.github/workflows/release.yml
 ```
 
 You can also verify an unpacked executable directly — the root launcher or the app body:
 
 ```bash
-gh attestation verify ClipVault.exe --repo P4suta/clipvault
-gh attestation verify app/ClipVault.App.exe --repo P4suta/clipvault
+gh attestation verify ClipVault.exe --repo 34dipity/clipvault
+gh attestation verify app/ClipVault.App.exe --repo 34dipity/clipvault
 ```
+
+Version 0.1.0 carries the former account name, so write `P4suta/clipvault` in each command for that version.
 
 A successful run prints the verified provenance predicate (the workflow, commit, and runner that built it).
 Verification validates the Sigstore signature and that the artifact's digest matches the attestation — this is
@@ -77,7 +79,7 @@ The CycloneDX SBOM is attested against the binary's digest:
 
 ```bash
 gh attestation verify app/ClipVault.App.exe \
-  --repo P4suta/clipvault \
+  --repo 34dipity/clipvault \
   --predicate-type https://cyclonedx.org/bom
 ```
 
