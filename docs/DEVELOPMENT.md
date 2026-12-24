@@ -66,6 +66,7 @@ The full `just lint` gate invokes `just analyze` with `--no-incremental` so anal
 
 WinUI requires Windows for the app build and launch.
 The `ClipVault.Domain` and `ClipVault.Application` projects target `net10.0` and can run their tests on other systems with the .NET 10 SDK.
+`mise run check` runs these tests with the format and source checks, and on Windows the task runs `just check`.
 
 ```sh
 dotnet test tests/ClipVault.Domain.Tests
