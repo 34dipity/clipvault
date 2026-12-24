@@ -49,6 +49,11 @@ run = "just run"
 description = "Run all tests = just test"
 run = "just test"
 
+[tasks.check]
+description = "Check the portable projects (just check on Windows)"
+run = "just strict-code test-portable"
+run_windows = "just check"
+
 [tasks.publish]
 description = "Build the self-contained distribution = just publish"
 run = "just publish"
