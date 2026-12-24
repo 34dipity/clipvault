@@ -1,15 +1,15 @@
 # Default owner for everything in the repo.
-* @P4suta
+* @34dipity
 
 # Security- and release-trust-critical paths (the `--signer-workflow` verification trusts these).
-/.github/ @P4suta
-/.github/workflows/ @P4suta
-/nuget.config @P4suta
-/Directory.Packages.props @P4suta
-/Directory.Build.props @P4suta
-/Directory.Build.targets @P4suta
-/mise.toml @P4suta
-/mise.lock @P4suta
-/justfile @P4suta
-/BannedSymbols.txt @P4suta
-/src/ClipVault.Infrastructure/Security/ @P4suta
+/.github/ @34dipity
+/.github/workflows/ @34dipity
+/nuget.config @34dipity
+/Directory.Packages.props @34dipity
+/Directory.Build.props @34dipity
+/Directory.Build.targets @34dipity
+/mise.toml @34dipity
+/mise.lock @34dipity
+/justfile @34dipity
+/BannedSymbols.txt @34dipity
+/src/ClipVault.Infrastructure/Security/ @34dipity
