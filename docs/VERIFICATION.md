@@ -56,8 +56,6 @@ gh attestation verify ClipVault.exe --repo 34dipity/clipvault
 gh attestation verify app/ClipVault.App.exe --repo 34dipity/clipvault
 ```
 
-Version 0.1.0 carries the former account name, so write `P4suta/clipvault` in each command for that version.
-
 A successful run prints the verified provenance predicate (the workflow, commit, and runner that built it).
 Verification validates the Sigstore signature and that the artifact's digest matches the attestation — this is
 the "keyless signing" guarantee that holds with no Authenticode certificate.
@@ -72,6 +70,20 @@ binding.
 PDBs, embedded source). The self-contained publish is **not** intended to be bit-for-bit reproducible — it runs
 crossgen (ReadyToRun) and bundles the .NET/Windows App SDK runtime, which vary by SDK/runtime patch. Provenance
 (not byte-identical rebuilds) is the integrity guarantee for the shipped binary.
+
+### Version 0.1.0
+
+The attestations of version 0.1.0 carry the former login of the GitHub account and the ID of this repository.
+Download them from this repository, and verify the file with the recorded name:
+
+```bash
+gh attestation download ClipVault-0.1.0-win-x64.zip --repo 34dipity/clipvault
+gh attestation verify ClipVault-0.1.0-win-x64.zip --bundle <bundle>.jsonl --repo P4suta/clipvault --format json \
+  --jq '.[].verificationResult.signature.certificate.sourceRepositoryIdentifier'
+```
+
+The first command prints the name of the bundle.
+Accept the file only when each printed line is `1273122871`.
 
 ## 3. Inspect / verify the SBOM
 
