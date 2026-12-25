@@ -99,7 +99,7 @@ The provenance command takes the downloaded archive path.
 gh attestation verify ClipVault-<version>-win-x64.zip --repo 34dipity/clipvault --signer-workflow 34dipity/clipvault/.github/workflows/release.yml
 ```
 
-Version 0.1.0 carries the former account name, so write `P4suta/clipvault` for that version.
+The verification guide shows the commands for [version 0.1.0](VERIFICATION.md#version-010).
 
 ## Security and contributions
 
